@@ -535,6 +535,7 @@ body {
   gap: 18px;
   grid-column: 1;
   grid-row: 1;
+  grid-template-rows: auto 1fr;
   min-height: 240px;
 }
 
@@ -544,9 +545,11 @@ body {
 }
 
 /* 未回答・間違えた問題のボタンを縦並びに（期間ボタンは上の共有行） */
+/* カードに高さが出た分は、ボタン側を縦に伸ばして吸収する */
 .history-practice-side {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
   gap: 10px;
 }
 
@@ -554,7 +557,7 @@ body {
   justify-self: stretch;
   min-width: 0;
   width: 100%;
-  height: 46px;
+  height: 100%;
   min-height: 46px;
   padding-top: 0;
   padding-bottom: 0;
@@ -605,6 +608,16 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+  width: 100%;
+}
+
+/* 期間タブは横いっぱいに均等に広げ、下のボタンと左右を揃える */
+.top-period-tabs .top-period-tab {
+  flex: 1 1 0;
+}
+
+.top-period-tabs .custom-period-field {
+  flex: 0 0 auto;
 }
 
 .top-period-tab {
@@ -946,6 +959,10 @@ body {
     overflow-x: auto;
     padding-bottom: 2px;
     scrollbar-width: none;
+  }
+
+  .top-period-tabs .top-period-tab {
+    flex: 0 0 auto;
   }
 
   .top-period-tabs::-webkit-scrollbar {
