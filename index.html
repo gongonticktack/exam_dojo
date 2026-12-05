@@ -156,41 +156,51 @@
         <!-- ボタン -->
         <div class="hero-buttons">
 
-          <!-- 学習開始 -->
-          <button type="button" class="start-btn">
+          <!-- 解く系 -->
+          <div class="hero-button-row">
 
-            <i class="fa-solid fa-play"></i>
+            <!-- 学習開始 -->
+            <button type="button" class="start-btn">
 
-            学習を開始する
+              <i class="fa-solid fa-play"></i>
 
-          </button>
+              学習を開始する
 
-          <!-- 出題済みも解く -->
-          <button type="button" class="all-btn btn-small">
+            </button>
 
-            <i class="fa-solid fa-layer-group"></i>
+            <!-- 出題済みも解く -->
+            <button type="button" class="all-btn btn-small">
 
-            出題済みも解く
+              <i class="fa-solid fa-layer-group"></i>
 
-          </button>
+              出題済みも解く
 
-          <!-- 問題追加 -->
-          <button type="button" class="import-btn btn-small">
+            </button>
 
-            <i class="fa-solid fa-file-import"></i>
+          </div>
 
-            問題を追加
+          <!-- 作る系 -->
+          <div class="hero-button-row">
 
-          </button>
+            <!-- 問題追加 -->
+            <button type="button" class="import-btn btn-small">
 
-          <!-- 問題編集 -->
-          <button type="button" class="edit-btn btn-small">
+              <i class="fa-solid fa-file-import"></i>
 
-            <i class="fa-solid fa-pen-to-square"></i>
+              問題を追加
 
-            問題を編集
+            </button>
 
-          </button>
+            <!-- 問題編集 -->
+            <button type="button" class="edit-btn btn-small">
+
+              <i class="fa-solid fa-pen-to-square"></i>
+
+              問題を編集
+
+            </button>
+
+          </div>
 
         </div>
 
@@ -270,42 +280,41 @@
 
       <div class="history-column">
         <section class="history-practice-card" aria-label="復習メニュー">
-          <div class="history-practice-block">
-            <div class="history-practice-title">
-              <i class="fa-solid fa-clock-rotate-left"></i>
-              <span>直近解いていない問題</span>
-            </div>
+          <!-- 期間（未回答・間違えた問題で共有） -->
+          <div class="top-period-tabs" role="group" aria-label="未回答とみなす期間">
+            <button type="button" class="top-period-tab" data-period-days="1">1日</button>
+            <button type="button" class="top-period-tab" data-period-days="3">3日</button>
+            <button type="button" class="top-period-tab active" data-period-days="7">7日</button>
+            <button type="button" class="top-period-tab" data-period-days="14">2週間</button>
+            <button type="button" class="top-period-tab" data-period-days="30">1か月</button>
+            <button type="button" class="top-period-tab" data-period-days="90">3か月</button>
+            <button type="button" class="top-period-tab" data-period-days="all">全期間</button>
+            <button type="button" class="top-period-tab" data-period-days="custom">指定期間</button>
 
-            <div class="history-practice-actions">
-              <div class="top-period-tabs" role="group" aria-label="未回答とみなす期間">
-                <button type="button" class="top-period-tab" data-period-days="1">1日</button>
-                <button type="button" class="top-period-tab" data-period-days="3">3日</button>
-                <button type="button" class="top-period-tab active" data-period-days="7">7日</button>
-                <button type="button" class="top-period-tab" data-period-days="14">2週間</button>
-                <button type="button" class="top-period-tab" data-period-days="30">1か月</button>
-                <button type="button" class="top-period-tab" data-period-days="90">3か月</button>
-                <button type="button" class="top-period-tab" data-period-days="all">全期間</button>
-                <button type="button" class="top-period-tab" data-period-days="custom">指定期間</button>
+            <label id="top-custom-period-field" class="custom-period-field" for="top-custom-period-days">
+              <input id="top-custom-period-days" type="number" min="1" step="1" value="7" disabled />
+              <span>日</span>
+            </label>
+          </div>
 
-                <label id="top-custom-period-field" class="custom-period-field" for="top-custom-period-days">
-                  <input id="top-custom-period-days" type="number" min="1" step="1" value="7" disabled />
-                  <span>日</span>
-                </label>
+          <div class="history-practice-side">
+            <div class="history-practice-block">
+              <div class="history-practice-title">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>直近解いていない問題</span>
               </div>
 
               <button id="top-start-unanswered-btn" type="button" class="history-practice-btn">
                 未回答問題を解く
               </button>
             </div>
-          </div>
 
-          <div class="history-practice-block history-practice-block-inline">
-            <div class="history-practice-title">
-              <i class="fa-solid fa-rotate-right"></i>
-              <span>間違えた問題</span>
-            </div>
+            <div class="history-practice-block">
+              <div class="history-practice-title">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>間違えた問題</span>
+              </div>
 
-            <div class="incorrect-practice-actions">
               <button id="top-start-incorrect-btn" type="button" class="history-practice-btn history-practice-btn-secondary">
                 間違えた問題を解く
               </button>

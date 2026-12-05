@@ -249,6 +249,13 @@ body {
 
 .hero-buttons {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hero-button-row {
+  display: flex;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
@@ -289,25 +296,24 @@ body {
 }
 
 .edit-btn {
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  border: none;
-  color: white;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
   padding: 16px 28px;
   border-radius: 18px;
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: 400;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: background 0.3s ease, color 0.3s ease;
+  box-shadow: none;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .edit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px color-mix(in srgb, var(--accent) 40%, transparent);
-  filter: brightness(1.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
 }
 
 .edit-btn i {
@@ -535,6 +541,19 @@ body {
 .history-practice-block {
   display: grid;
   gap: 10px;
+}
+
+/* 未回答・間違えた問題を横並びに（期間ボタンは上の共有行） */
+.history-practice-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.history-practice-side .history-practice-btn {
+  justify-self: stretch;
+  min-width: 0;
+  width: 100%;
 }
 
 .history-practice-block-inline {
