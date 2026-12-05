@@ -543,11 +543,11 @@ body {
   gap: 10px;
 }
 
-/* 未回答・間違えた問題を横並びに（期間ボタンは上の共有行） */
+/* 未回答・間違えた問題のボタンを縦並びに（期間ボタンは上の共有行） */
 .history-practice-side {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
 .history-practice-side .history-practice-btn {
