@@ -42,8 +42,9 @@ const TABLE_DEFS = {
       { key: 'obtained_date', label: '取得日', type: 'text' },
       { key: 'reward_yen', label: '報奨金', type: 'number', align: 'right' },
     ],
-    sortKey: null, // 初期表示はDBの sort_order 順
+    sortKey: 'obtained_date', // 初期表示は取得日昇順（空白は一番下）
     sortDir: 1,
+    nullsLast: true,
     rows: [],
     footer: null,
   },
@@ -85,6 +86,14 @@ function sortedRows(def) {
   rows.sort((a, b) => {
     const av = a[def.sortKey];
     const bv = b[def.sortKey];
+    if (def.nullsLast) {
+      const aEmpty = av === null || av === undefined || av === '';
+      const bEmpty = bv === null || bv === undefined || bv === '';
+      if (aEmpty || bEmpty) {
+        if (aEmpty && bEmpty) return 0;
+        return aEmpty ? 1 : -1; // 空白は向きによらず一番下
+      }
+    }
     let cmp;
     if (col && col.type === 'number') {
       cmp = (av || 0) - (bv || 0);
