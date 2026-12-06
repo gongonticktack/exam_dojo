@@ -141,7 +141,20 @@ async function fetchAnsweredCount(examId) {
       console.error('回答済み数取得エラー:', error);
       return null;
     }
-    return new Set((data || []).map((row) => row.question_id)).size;
+    const answeredIds = new Set((data || []).map((row) => row.question_id));
+    // 現在存在する問題に対する回答だけを数える。
+    // 削除済みの問題への回答履歴まで数えると、回答済み数が問題総数を
+    // 超えてしまう（例：320 / 300）ため、現存する問題IDと突き合わせる。
+    const { data: questions, error: questionsError } = await supabaseClient
+      .from('questions')
+      .select('id')
+      .eq('exam_id', examId);
+    if (questionsError) {
+      console.error('回答済み数取得エラー:', questionsError);
+      return null;
+    }
+    const currentIds = new Set((questions || []).map((q) => q.id));
+    return [...answeredIds].filter((id) => currentIds.has(id)).size;
   } catch (error) {
     console.error('回答済み数取得中にエラー発生:', error);
     return null;
