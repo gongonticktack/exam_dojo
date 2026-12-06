@@ -182,3 +182,450 @@ body {
     text-overflow: ellipsis;
   }
 }
+
+/* ======================================
+   クレイモーフィズム層（全ページ共通）
+   ======================================
+   マットな粘土の質感を、既存のパレット CSS 変数とその color-mix 派生
+   だけで表現する上書きレイヤーです。クレイ用の固定色は使いません。
+   - 凸（カード・ボタン）: 外側の柔らかい影＋inset のハイライト（上・左）
+     と inset の影（下・右）で「盛り上がり」を作る
+   - 凹（入力欄・タブの非選択・溝）: inset シャドウ主体で「押し込み」を作る
+   - 押下時: 影が縮み inset が強まって「沈み込む」
+   影の色は --bg（暗色）／ハイライトは --text（明色）から派生させるため、
+   明るいパレットでも暗いパレットでも面の明度に合わせて成立します。 */
+
+:root {
+  /* ハイライト（面より明るい側）: パレットの文字色＝最明色から派生 */
+  --clay-hi: color-mix(in srgb, var(--text) 15%, transparent);
+  --clay-hi-soft: color-mix(in srgb, var(--text) 6%, transparent);
+  --clay-hi-strong: color-mix(in srgb, var(--text) 26%, transparent);
+  /* 影（面より暗い側）: パレットの背景色から派生 */
+  --clay-shade: color-mix(in srgb, var(--bg) 58%, transparent);
+  --clay-shade-soft: color-mix(in srgb, var(--bg) 34%, transparent);
+  /* 輪郭: 太い枠線ではなく明度差で出すための淡い縁 */
+  --clay-rim: color-mix(in srgb, var(--text) 13%, transparent);
+  /* カード面: ベタ塗りにせず、上側がわずかに明るいマットな面 */
+  --clay-face: linear-gradient(150deg,
+    color-mix(in srgb, var(--surface) 90%, var(--text) 10%) 0%,
+    color-mix(in srgb, var(--surface) 95%, var(--bg) 5%) 100%);
+  --clay-face-soft: linear-gradient(150deg,
+    color-mix(in srgb, var(--surface-soft) 90%, var(--text) 8%) 0%,
+    color-mix(in srgb, var(--surface-soft) 95%, var(--bg) 5%) 100%);
+  /* 凸の影: 外の柔らかい影＋反対側の淡い反射＋inset の凸凹 */
+  --clay-raised:
+    14px 18px 34px var(--clay-shade-soft),
+    -8px -10px 26px var(--clay-hi-soft),
+    inset 2px 2px 5px var(--clay-hi),
+    inset -6px -8px 14px var(--clay-shade-soft);
+  --clay-raised-sm:
+    8px 10px 20px var(--clay-shade-soft),
+    -5px -6px 16px var(--clay-hi-soft),
+    inset 1px 1px 3px var(--clay-hi),
+    inset -4px -5px 10px var(--clay-shade-soft);
+  /* ボタンの凸 */
+  --clay-btn:
+    6px 8px 16px var(--clay-shade-soft),
+    inset 2px 2px 4px var(--clay-hi),
+    inset -3px -4px 8px var(--clay-shade-soft);
+  /* グラデーション面（プライマリボタン）の凸 */
+  --clay-btn-accent:
+    8px 12px 24px color-mix(in srgb, var(--accent) 26%, transparent),
+    inset 2px 2px 5px color-mix(in srgb, var(--text) 34%, transparent),
+    inset -4px -5px 9px color-mix(in srgb, var(--accent) 32%, transparent);
+  /* 凹（押し込み面） */
+  --clay-inset:
+    inset 5px 5px 10px var(--clay-shade-soft),
+    inset -4px -4px 9px var(--clay-hi-soft);
+  /* 押下時（沈み込み） */
+  --clay-pressed:
+    inset 5px 5px 11px var(--clay-shade),
+    inset -4px -4px 9px var(--clay-hi-soft);
+  --clay-radius-lg: 28px;
+  --clay-radius-md: 22px;
+  --clay-radius-sm: 16px;
+}
+
+/* 背景はつやを落としてマットに（カードの凸が際立つように） */
+body {
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 9%, transparent), transparent 34%),
+    radial-gradient(circle at bottom right, color-mix(in srgb, var(--accent) 7%, transparent), transparent 28%),
+    linear-gradient(135deg, var(--bg-grad-1, #04050c) 0%, var(--bg-grad-2, #0b1121) 45%, var(--bg-grad-3, #090912) 100%);
+}
+
+/* ---------- 凸：メインパネル／カード ---------- */
+.hero-card,
+.stat-card,
+.history-card,
+.history-practice-card,
+.weak-card,
+.question-card,
+.completion-card,
+.rewards-panel,
+.rewards-view,
+.history-panel,
+.editor-panel,
+.questions-panel,
+.import-card,
+.log-card,
+.direct-add-card,
+.collapsible-card,
+.confirm-card,
+.overview-panel,
+.login-popup,
+.task-modal-panel,
+.direct-ocr-sheet,
+.single-editor-shell .editor-panel {
+  background: var(--clay-face);
+  border: 1px solid var(--clay-rim);
+  border-radius: var(--clay-radius-lg);
+  box-shadow: var(--clay-raised);
+  backdrop-filter: none;
+}
+
+/* 柔らかい面（サブパネル系） */
+.debug-log-card,
+.result-box,
+.correct-answer {
+  background: var(--clay-face-soft);
+  border: 1px solid var(--clay-rim);
+  border-radius: var(--clay-radius-md);
+  box-shadow: var(--clay-raised-sm);
+  backdrop-filter: none;
+}
+
+/* 色付きの面は色を保ったまま影と丸みだけクレイ化 */
+.explanation-box {
+  border-radius: var(--clay-radius-md);
+  box-shadow: var(--clay-raised-sm);
+}
+
+/* カウントダウンカード（スケジュール）は専用グラデーションを保ち、影と丸みだけ */
+.countdown-card,
+.task-countdown-card {
+  border-radius: var(--clay-radius-md);
+  box-shadow: var(--clay-raised-sm);
+}
+
+/* スケジュール画面の compact ヘッダーと素通しコンテナはパネル化しない */
+.compact-overview {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.schedule-shell .import-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* サイドバー／ヘッダーバー: 端まで届く面なので角丸なし、面と影だけ */
+.sidebar,
+.study-header,
+.rewards-header,
+.schedule-header,
+.single-editor-header {
+  background: var(--clay-face);
+  box-shadow:
+    10px 14px 30px var(--clay-shade-soft),
+    inset 2px 2px 5px var(--clay-hi),
+    inset -4px -6px 12px var(--clay-shade-soft);
+  backdrop-filter: none;
+}
+
+/* ---------- 凸（小）：リスト行・チップ ---------- */
+.exam-card,
+.history-item,
+.task-item,
+.confirm-item,
+.choice-item .choice-label {
+  border-radius: var(--clay-radius-md);
+}
+
+.exam-card,
+.history-item,
+.task-item {
+  box-shadow: var(--clay-raised-sm);
+}
+
+.exam-card.active {
+  box-shadow:
+    10px 14px 28px color-mix(in srgb, var(--accent) 20%, transparent),
+    inset 2px 2px 5px var(--clay-hi),
+    inset -5px -6px 12px var(--clay-shade-soft);
+}
+
+.history-card li,
+.debug-log-row {
+  border: 1px solid var(--clay-rim);
+  border-radius: var(--clay-radius-sm);
+  box-shadow: var(--clay-inset);
+}
+
+.calendar-day {
+  border-radius: var(--clay-radius-sm);
+  box-shadow: var(--clay-raised-sm);
+}
+
+/* ---------- ボタン：プライマリ（グラデーション面） ---------- */
+.start-btn,
+.answer-btn,
+.next-btn,
+.return-btn,
+.history-practice-btn,
+.save-btn,
+.primary-btn,
+.direct-save-btn,
+#import-btn,
+#confirm-ok-btn,
+.practice-start-btn,
+.user-bar-btn.primary {
+  border-radius: 999px;
+  box-shadow: var(--clay-btn-accent);
+}
+
+.start-btn:hover,
+.answer-btn:hover,
+.next-btn:hover,
+.return-btn:hover {
+  box-shadow:
+    10px 16px 30px color-mix(in srgb, var(--accent) 36%, transparent),
+    inset 2px 2px 5px color-mix(in srgb, var(--text) 34%, transparent),
+    inset -4px -5px 9px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* ---------- ボタン：セカンダリ（面の色） ---------- */
+.all-btn,
+.import-btn,
+.edit-btn,
+.login-btn,
+.user-bar-btn,
+.history-more-btn,
+.rewards-back-btn,
+.back-btn,
+.back-link,
+.edit-question-btn,
+.cancel-btn,
+.export-btn,
+.add-choice-btn,
+.media-insert-btn,
+.secondary-btn,
+.direct-secondary-btn,
+.direct-ocr-open-btn,
+#confirm-cancel-btn,
+.practice-start-btn-secondary,
+.history-practice-btn-secondary,
+.palette-button {
+  background: var(--clay-face);
+  border: 1px solid var(--clay-rim);
+  border-radius: 999px;
+  box-shadow: var(--clay-btn);
+  backdrop-filter: none;
+}
+
+/* ヒーロー内の小ボタンは box-shadow:none 指定があるため同条件で上書き */
+.hero-buttons .btn-small {
+  box-shadow: var(--clay-btn);
+}
+.hero-buttons .btn-small:hover {
+  box-shadow: var(--clay-btn);
+}
+
+/* 削除系ボタンも質感だけ揃える（色は既存のまま） */
+.delete-btn,
+.danger-btn,
+.bulk-delete-btn,
+.delete-choice-btn,
+.direct-remove-choice-btn,
+.collapse-toggle-btn,
+.icon-btn {
+  border-radius: 999px;
+  box-shadow: var(--clay-btn);
+}
+
+/* 資格追加ボタン（破線）も丸みと影を合わせる */
+.add-exam-btn {
+  border-radius: var(--clay-radius-md);
+  box-shadow: var(--clay-raised-sm);
+}
+
+/* 報奨金ページへのリンク */
+.rewards-link {
+  background: var(--clay-face);
+  border: 1px solid var(--clay-rim);
+  border-radius: 999px;
+  box-shadow: var(--clay-btn);
+}
+
+/* ---------- タブ／チップ：非選択は凹、選択中は凸 ---------- */
+.top-period-tab,
+.period-tab,
+.rewards-tab,
+.filter-btn {
+  border: 1px solid var(--clay-rim);
+  border-radius: 999px;
+  box-shadow: var(--clay-inset);
+}
+
+.top-period-tab.active,
+.period-tab.active,
+#rewards-view .rewards-tab.is-active,
+.rewards-view .rewards-tab.is-active,
+.filter-btn.active {
+  box-shadow: var(--clay-btn-accent);
+}
+
+/* ---------- 凹：入力欄・プルダウン・溝 ---------- */
+.user-bar-input,
+.login-popup-input,
+.form-input,
+.form-textarea,
+.search-input,
+.choice-input,
+.direct-choice-input,
+.direct-field input,
+.direct-field textarea,
+.custom-period-field,
+.exam-date-field input,
+.exam-controls input,
+.exam-controls select,
+.schedule-shell select,
+.schedule-shell input[type="text"],
+.schedule-shell input[type="date"],
+.schedule-shell input[type="file"],
+.schedule-shell textarea,
+.task-modal-panel input,
+.task-modal-panel select,
+.task-modal-panel textarea {
+  background: color-mix(in srgb, var(--surface) 88%, var(--bg) 12%);
+  border: 1px solid var(--clay-rim);
+  border-radius: var(--clay-radius-sm);
+  box-shadow: var(--clay-inset);
+}
+
+.user-bar-input:focus,
+.login-popup-input:focus,
+.form-input:focus,
+.form-textarea:focus,
+.search-input:focus,
+.choice-input:focus,
+.direct-choice-input:focus,
+.direct-field input:focus,
+.direct-field textarea:focus,
+.schedule-shell select:focus,
+.schedule-shell input:focus,
+.schedule-shell textarea:focus,
+.task-modal-panel input:focus,
+.task-modal-panel select:focus,
+.task-modal-panel textarea:focus {
+  box-shadow: var(--clay-inset), 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
+  outline: none;
+}
+
+/* プログレスバーの溝は凹、バーはそのまま */
+.progress-bar-container,
+.loading-progress-container {
+  box-shadow: var(--clay-inset);
+  border-radius: 999px;
+}
+
+/* ---------- 演習ページ：選択肢 ---------- */
+.choice-label {
+  background: linear-gradient(150deg,
+    color-mix(in srgb, var(--surface) 88%, var(--text) 7%) 0%,
+    color-mix(in srgb, var(--surface) 94%, var(--bg) 6%) 100%);
+  border: 1px solid var(--clay-rim);
+  border-radius: var(--clay-radius-md);
+  box-shadow: var(--clay-raised-sm);
+}
+
+.choice-label:hover {
+  box-shadow:
+    10px 13px 24px var(--clay-shade-soft),
+    -5px -6px 16px var(--clay-hi-soft),
+    inset 1px 1px 3px var(--clay-hi),
+    inset -4px -5px 10px var(--clay-shade-soft);
+}
+
+/* 選択中は押し込まれてアクセントの縁が出る */
+.choice-label:has(.choice-checkbox:checked) {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: var(--clay-pressed), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.choice-number {
+  box-shadow: var(--clay-inset);
+}
+
+/* カテゴリバッジは小さな凸チップ */
+.category-badge,
+.badge {
+  box-shadow: var(--clay-btn);
+}
+
+/* ---------- モーダル／ドロップダウン ---------- */
+.palette-menu {
+  background: var(--clay-face);
+  border: 1px solid var(--clay-rim);
+  border-radius: 20px;
+  box-shadow: var(--clay-raised);
+  backdrop-filter: none;
+}
+
+.palette-item {
+  border-radius: 14px;
+}
+
+/* ---------- 報奨金の表：枠をクレイのパネルに ---------- */
+.rewards-table-wrap,
+#rewards-view .rewards-table-wrap {
+  border: 1px solid var(--clay-rim);
+  border-radius: var(--clay-radius-md);
+  box-shadow: var(--clay-inset);
+  overflow-x: auto;
+}
+
+/* ---------- 押下時：沈み込み（全ボタン共通） ---------- */
+.start-btn:active,
+.answer-btn:active,
+.next-btn:active,
+.return-btn:active,
+.history-practice-btn:active,
+.save-btn:active,
+.primary-btn:active,
+.direct-save-btn:active,
+#import-btn:active,
+#confirm-ok-btn:active,
+.practice-start-btn:active,
+.all-btn:active,
+.import-btn:active,
+.edit-btn:active,
+.login-btn:active,
+.user-bar-btn:active,
+.history-more-btn:active,
+.rewards-back-btn:active,
+.back-btn:active,
+.edit-question-btn:active,
+.cancel-btn:active,
+.export-btn:active,
+.add-choice-btn:active,
+.media-insert-btn:active,
+.secondary-btn:active,
+.direct-secondary-btn:active,
+.direct-ocr-open-btn:active,
+#confirm-cancel-btn:active,
+.palette-button:active,
+.exam-card:active,
+.add-exam-btn:active,
+.top-period-tab:active,
+.period-tab:active,
+.rewards-tab:active,
+.filter-btn:active,
+.delete-btn:active,
+.danger-btn:active,
+.choice-label:active {
+  box-shadow: var(--clay-pressed);
+  transform: translateY(1px);
+}
