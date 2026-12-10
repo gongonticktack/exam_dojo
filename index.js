@@ -154,7 +154,7 @@ async function fetchAnsweredCount(examId) {
       return null;
     }
     const currentIds = new Set((questions || []).map((q) => q.id));
-    return [...answeredIds].filter((id) => currentIds.has(id)).size;
+    return [...answeredIds].filter((id) => currentIds.has(id)).length;
   } catch (error) {
     console.error('回答済み数取得中にエラー発生:', error);
     return null;
@@ -1162,7 +1162,7 @@ async function updateExam(index) {
   }
   if (statAnswered) {
     statAnswered.textContent =
-      answeredCount !== null
+      typeof answeredCount === "number"
         ? `${answeredCount} / ${displayQuestionCount}問`
         : `- / ${displayQuestionCount}問`;
   }
