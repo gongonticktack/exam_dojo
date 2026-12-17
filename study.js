@@ -875,6 +875,38 @@ function displayQuestion(index) {
 
   document.getElementById("edit-current-question-btn").style.display = "none";
 
+  // 問題が見える位置まで自動でスライド
+  scrollToQuestionTop();
+
+}
+
+/**
+ * 問題カードの先頭が見える位置まで滑らかにスクロールします。
+ * iframe埋め込み時でも親ページを巻き込まないよう、このページ内だけをスクロールします。
+ *
+ * @returns {void}
+ */
+function scrollToQuestionTop() {
+
+  const questionCard = document.querySelector(".question-card");
+
+  if (!questionCard) {
+
+    return;
+
+  }
+
+  const targetTop =
+    questionCard.getBoundingClientRect().top + window.scrollY - 12;
+
+  window.scrollTo({
+
+    top: Math.max(targetTop, 0),
+
+    behavior: "smooth"
+
+  });
+
 }
 
 /**
@@ -1217,6 +1249,15 @@ function showCompletionScreen() {
   document.getElementById("return-btn").addEventListener("click", () => {
 
     window.location.href = "index.html";
+
+  });
+
+  // 完了画面が見える位置までスクロール
+  window.scrollTo({
+
+    top: 0,
+
+    behavior: "smooth"
 
   });
 
