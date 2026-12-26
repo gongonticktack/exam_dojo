@@ -689,6 +689,26 @@ const exams = [
     stats: { questions: 50, accuracy: "-", studyTime: "-", studyDays: "-" },
     history: [],
     weakness: []
+  },
+  {
+    id: 106,
+    shortName: "TOEIC",
+    title: "TOEIC Listening & Reading",
+    description: "ビジネス英語の聞き取りと読解を測る試験。Part5文法・語彙、Part6文挿入、Part7読解を中心に出題します。",
+    icon: "fa-language",
+    stats: { questions: 100, accuracy: "-", studyTime: "-", studyDays: "-" },
+    history: [],
+    weakness: []
+  },
+  {
+    id: 107,
+    shortName: "JLPT N1",
+    title: "日本語能力試験 N1",
+    description: "日本語能力試験の最上位レベル。言語知識（文字・語彙・文法）と読解を中心に出題します。",
+    icon: "fa-language",
+    stats: { questions: 100, accuracy: "-", studyTime: "-", studyDays: "-" },
+    history: [],
+    weakness: []
   }
 ];
 
