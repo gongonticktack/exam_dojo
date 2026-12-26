@@ -696,6 +696,7 @@ const exams = [
     title: "TOEIC Listening & Reading",
     description: "ビジネス英語の聞き取りと読解を測る試験。Part5文法・語彙、Part6文挿入、Part7読解を中心に出題します。",
     icon: "fa-language",
+    image: "assets/toeic-logo.svg",
     stats: { questions: 100, accuracy: "-", studyTime: "-", studyDays: "-" },
     history: [],
     weakness: []
@@ -706,6 +707,7 @@ const exams = [
     title: "日本語能力試験 N1",
     description: "日本語能力試験の最上位レベル。言語知識（文字・語彙・文法）と読解を中心に出題します。",
     icon: "fa-language",
+    image: "assets/jlpt-n1-logo.svg",
     stats: { questions: 100, accuracy: "-", studyTime: "-", studyDays: "-" },
     history: [],
     weakness: []
@@ -721,7 +723,9 @@ const EXAM_IMAGE_MATCHERS = [
   { pattern: /google|gcp/i, image: "https://cdn.simpleicons.org/googlecloud" },
   { pattern: /html5/i, image: "https://cdn.simpleicons.org/html5" },
   { pattern: /ipa|エンベデッド|情報処理|embedded/i, image: "https://www.ipa.go.jp/assets/images/logo-ipa-jp-sp-ipa-blue-wr26.svg" },
-  { pattern: /uml/i, image: "https://upload.wikimedia.org/wikipedia/commons/d/d5/UML_logo.svg" }
+  { pattern: /uml/i, image: "https://upload.wikimedia.org/wikipedia/commons/d/d5/UML_logo.svg" },
+  { pattern: /toeic/i, image: "assets/toeic-logo.svg" },
+  { pattern: /jlpt|日本語能力/i, image: "assets/jlpt-n1-logo.svg" }
 ];
 
 function resolveExamImage(exam) {
